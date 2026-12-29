@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Search — Find the right company, confidently</title>
+<meta name="description" content="Search companies by current name, former name or CIN, with spelling tolerance and state/status filters.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">§</span><span>Company<strong>Search</strong></span></div>
+    <p class="topbar-note">For CAs, lawyers &amp; compliance teams</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Company lookup</p>
+    <h1>Find the right company,<br>even if the name is slightly off.</h1>
+    <p class="lede">Search by current name, former name or CIN. We tolerate typos, and show state, status and CIN side by side so similar names are easy to tell apart.</p>
+
+    <form id="search-form" role="search" autocomplete="off">
+      <label class="sr-only" for="q">Search by company name, former name or CIN</label>
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="q" name="q" type="search" maxlength="200" placeholder="Try “Chandika Textiles”, a former name, or a CIN…" aria-describedby="search-hint">
+        <button id="clear" type="button" class="clear" hidden>Clear</button>
+        <button class="primary" type="submit">Search</button>
+      </div>
+      <p id="search-hint" class="hint">Tip: a partial CIN works too. Press <kbd>/</kbd> anywhere to jump to search.</p>
+      <div class="filters">
+        <label>State
+          <select id="state"><option value="">All states</option></select>
+        </label>
+        <label>Status
+          <select id="status"><option value="">All statuses</option></select>
+        </label>
+        <label>Sort
+          <select id="sort">
+            <option value="relevance">Best match</option>
+            <option value="name">Name A–Z</option>
+            <option value="newest">Newest first</option>
+          </select>
+        </label>
+      </div>
+    </form>
+    <div class="examples" aria-label="Example searches">
+      <span>Try:</span>
+      <button type="button" data-example="Chandika Textiles">Chandika Textiles</button>
+      <button type="button" data-example="chandka textile">chandka textile <em>(typo)</em></button>
+      <button type="button" data-example="Vasundhra Chemicals">Vasundhra Chemicals</button>
+      <button type="button" data-example="U63241UP">U63241UP <em>(partial CIN)</em></button>
+    </div>
+  </section>
+
+  <section aria-live="polite" aria-atomic="false">
+    <div id="summary" class="summary"></div>
+    <div id="results" class="results"></div>
+    <div id="empty" class="empty"></div>
+  </section>
+
+  <section class="how">
+    <article><h2>Spelling tolerant</h2><p>Small typos and missing words still surface the likely company, labelled as a close match so you can verify before relying on it.</p></article>
+    <article><h2>Similar names, separated</h2><p>Every result shows CIN, state, status and incorporation date — the details that distinguish near-identical names.</p></article>
+    <article><h2>Former names included</h2><p>Companies are also matched on their former name, with the match clearly labelled.</p></article>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>Demo dataset of fictional companies for evaluation. Always verify against the official MCA record before filing or advising.</p>
+</footer>
+
+<script src="data/companies-data.js"></script>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
